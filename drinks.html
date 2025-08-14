@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Amritsar Haveli - Beverages</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amita:wght@400;700&family=Meddon&family=Passions+Conflict&family=Playwrite+AU+QLD:wght@100..400&family=Satisfy&display=swap"
+        rel="stylesheet">
+
+    <style>
+        @font-face {
+            font-family: 'SamanCustomFont';
+            src: url('./SAMAN___.TTF') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        :root {
+            --bg-black: #04060a;
+            --nav-blue: #061226;
+            --accent: #66fcf1;
+            --card: #071427;
+            --muted: #9aa7b3;
+            --gold: #ffd166;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+            background: var(--bg-black);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, rgba(4, 6, 10, 0.95), rgba(6, 18, 38, 0.85));
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-family: "SamanCustomFont", "Meddon", cursive;
+            font-size: 3.5rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .hindi-text {
+            font-family: "Amita", serif;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: var(--accent);
+            color: var(--bg-black);
+            text-decoration: none;
+            border-color: var(--accent);
+            transform: translateX(-3px);
+        }
+
+        .back-btn::before {
+            content: "◀";
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Menu Container */
+        .menu-container {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        /* Category Sections */
+        .drink-category {
+            margin-bottom: 100px;
+        }
+
+        .category-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--gold);
+            font-family: "SamanCustomFont", "Satisfy", cursive;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .category-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        /* Drink Items - Circular Layout */
+        .drinks-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .drink-item {
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px) scale(0.9);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-align: center;
+            max-width: 280px;
+        }
+
+        .drink-item.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .drink-circle {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            transition: all 0.5s ease;
+            border: 3px solid rgba(102, 252, 241, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .drink-circle:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 30px 60px rgba(102, 252, 241, 0.3);
+            border-color: var(--accent);
+        }
+
+        .drink-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .drink-circle:hover .drink-image {
+            transform: scale(1.1);
+        }
+
+        /* Remove overlay styles since we're not using them */
+        .drink-overlay {
+            display: none;
+        }
+
+        /* External info styles - now always visible */
+        .drink-info-external {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(7, 20, 39, 0.6);
+            border-radius: 15px;
+            border: 1px solid rgba(102, 252, 241, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .drink-info-external:hover {
+            background: rgba(7, 20, 39, 0.8);
+            border-color: rgba(102, 252, 241, 0.3);
+        }
+
+        .drink-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 12px;
+            font-family: "SamanCustomFont", "Satisfy", cursive;
+        }
+
+        .drink-description {
+            font-size: 0.95rem;
+            color: var(--muted);
+            line-height: 1.5;
+            margin-bottom: 15px;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .drink-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: rgba(102, 252, 241, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        /* Floating bubbles animation */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(102, 252, 241, 0.1);
+            animation: float-bubble 8s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .bubble:nth-child(1) {
+            width: 40px;
+            height: 40px;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .bubble:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            left: 20%;
+            animation-delay: 2s;
+        }
+
+        .bubble:nth-child(3) {
+            width: 35px;
+            height: 35px;
+            left: 70%;
+            animation-delay: 4s;
+        }
+
+        .bubble:nth-child(4) {
+            width: 50px;
+            height: 50px;
+            left: 80%;
+            animation-delay: 6s;
+        }
+
+        @keyframes float-bubble {
+
+            0%,
+            100% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100px) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .drinks-grid {
+                gap: 40px;
+            }
+
+            .drink-circle {
+                width: 220px;
+                height: 220px;
+            }
+
+            .drink-item {
+                max-width: 220px;
+            }
+
+            .category-title {
+                font-size: 2rem;
+            }
+
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .back-btn {
+                top: 15px;
+                left: 15px;
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+
+            .drink-name {
+                font-size: 1.2rem;
+            }
+
+            .drink-description {
+                font-size: 0.9rem;
+                min-height: 42px;
+            }
+
+            .drink-price {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="index.html" class="back-btn">Back to Home</a>
+
+    <!-- Floating Bubbles -->
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+
+    <header class="header">
+        <div class="container">
+            <h1>Beverages</h1>
+            <p class="hindi-text">पेय पदार्थ</p>
+            <p class="lead">Refresh yourself with our curated selection of drinks</p>
+        </div>
+    </header>
+
+    <section class="menu-container">
+        <div class="container">
+
+            <!-- Traditional Drinks -->
+            <div class="drink-category">
+                <h2 class="category-title">Traditional Drinks</h2>
+                <div class="drinks-grid">
+
+                    <div class="drink-item">
+                        <div class="drink-circle">
+                            <img src="https://i.pinimg.com/1200x/dd/65/5c/dd655ca04bb8472fec38fa0a4f1e5bb2.jpg"
+                                alt="Masala Chai" class="drink-image">
+                        </div>
+                        <div class="drink-info-external">
+                            <div class="drink-name">Masala Chai</div>
+                            <div class="drink-description">Traditional spiced tea with cardamom, ginger, and aromatic
+                                spices</div>
+                            <div class="drink-price">₹60</div>
+                        </div>
+                    </div>
+
+                    <div class="drink-item">
+                        <div class="drink-circle">
+                            <img src="https://i.pinimg.com/1200x/87/11/5c/87115cbaa315422e7c5acc857f9f37e2.jpg"
+                                alt="Sweet Lassi" class="drink-image">
+                        </div>
+                        <div class="drink-info-external">
+                            <div class="drink-name">Sweet Lassi</div>
+                            <div class="drink-description">Creamy yogurt drink sweetened with sugar and flavored with
+                                cardamom</div>
+                            <div class="drink-price">₹80</div>
+                        </div>
+                    </div>
+
+                    <div class="drink-item">
+                        <div class="drink-circle">
+                            <img src="https://i.pinimg.com/736x/7e/f7/e5/7ef7e5de41e8eff0a18da704e8a11681.jpg"
+                                alt="Mango Lassi" class="drink-image">
+                        </div>
+                        <div class="drink-info-external">
+                            <div class="drink-name">Mango Lassi</div>
+                            <div class="drink-description">Rich and creamy yogurt blended with fresh mango pulp</div>
+                            <div class="drink-price">₹120</div>
+                        </div>
+                    </div>
+
+                    <div class="drink-item">
+                        <div class="drink-circle">
+                            <img src="https://i.pinimg.com/1200x/cb/eb/7b/cbeb7b540183e5a9dbea234cdad179b6.jpg"
+                                alt="Buttermilk" class="drink-image">
+                        </div>
+                        <div class="drink-info-external">
+                            <div class="drink-name">Chaas</div>
+                            <div class="drink-description">Refreshing spiced buttermilk with cumin, mint, and black salt
+                            </div>
+                            <div class="drink-price">₹70</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Fresh Juices -->
+            <div class="drink-category">
+                <h2 class="category-title">Fresh Juices</h2>
+                <div class="drinks-grid">
+
+                    <div class="drink-item">
+                        <div class="drink-circle">
+                            <img src="https://i.pinimg.com/736x/44/5f/cc/445fcc0104f50df0ec2d5eba11e62faa.jpg"
+                                alt="Orange Juice" class="drink-image">
+                        </div>
+                        <div class="drink-info-external">
+                            <div class="drink-name">Fresh Orange</div>
+                            <div class="drink-description">Freshly squeezed orange juice packed with vitamin C</div>
+                            <div class="drink-price">₹100</div>
+                        </div>
+                    </div>
+
+                    <div class="drink-item">
+                        <div class="drink-circle">
+                            <img src="https://i.pinimg.com/1200x/30/06/45/300645d5e8fe39b9817508b30a5715f4.jpg"
+                                alt="Watermelon Juice" class="drink-image">
+                        </div>
+                        <div class="drink-info-external">
+                            <div class="drink-name">Watermelon Fresh</div>
+                            <div class="drink-description">Cooling watermelon juice with a hint of mint and lime</div>
+                            <div class="drink-price">₹90</div>
+                        </div>
+                    </div>
+
+                    <div class="drink-item">
+                        <div class="drink-circle">
+                            <img src="https://i.pinimg.com/736x/76/c6/01/76c60174c4dd4fe7c968a7f5c1ddde69.jpg"
+                                alt="Pomegranate Juice" class="drink-image">
+                        </div>
+                        <div class="drink-info-external">
+                            <div class="drink-name">Pomegranate</div>
+                            <div class="drink-description">Antioxidant-rich pomegranate juice, freshly extracted</div>
+                            <div class="drink-price">₹140</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Hot Beverages -->
+            <div class="drink-category">
+                <h2 class="category-title">Hot Beverages</h2>
+                <div class="drinks-grid">
+
+                    <div class="drink-item">
+                        <div class="drink-circle">
+                            <img src="https://i.pinimg.com/1200x/b3/2b/19/b32b19517b778f20435dd5a071ee7ebd.jpg"
+                                alt="Filter Coffee" class="drink-image">
+                        </div>
+                        <div class="drink-info-external">
+                            <div class="drink-name">Filter Coffee</div>
+                            <div class="drink-description">South Indian style coffee with chicory, served with hot milk
+                            </div>
+                            <div class="drink-price">₹80</div>
+                        </div>
+                    </div>
+
+                    <div class="drink-item">
+                        <div class="drink-circle">
+                            <img src="https://i.pinimg.com/1200x/7a/3b/e8/7a3be82b0fb2e0034f7765096e5dbfba.jpg"
+                                alt="Green Tea" class="drink-image">
+                        </div>
+                        <div class="drink-info-external">
+                            <div class="drink-name">Green Tea</div>
+                            <div class="drink-description">Premium green tea leaves with natural antioxidants</div>
+                            <div class="drink-price">₹70</div>
+                        </div>
+                    </div>
+
+                    <div class="drink-item">
+                        <div class="drink-circle">
+                            <img src="https://i.pinimg.com/736x/d4/be/26/d4be26b176d998ed2c0cb70c913cb1ca.jpg"
+                                alt="Hot Chocolate" class="drink-image">
+                        </div>
+                        <div class="drink-info-external">
+                            <div class="drink-name">Hot Chocolate</div>
+                            <div class="drink-description">Rich cocoa blended with steamed milk and whipped cream</div>
+                            <div class="drink-price">₹110</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Cold Beverages -->
+            <div class="drink-category">
+                <h2 class="category-title">Cold Beverages</h2>
+                <div class="drinks-grid">
+
+                    <div class="drink-item">
+                        <div class="drink-circle">
+                            <img src="https://i.pinimg.com/736x/20/f2/0a/20f20ae6a594714b81ca12a768b1a2a7.jpg"
+                                alt="Iced Tea" class="drink-image">
+                        </div>
+                        <div class="drink-info-external">
+                            <div class="drink-name">Iced Lemon Tea</div>
+                            <div class="drink-description">Refreshing iced tea with fresh lemon and mint</div>
+                            <div class="drink-price">₹90</div>
+                        </div>
+                    </div>
+
+                    <div class="drink-item">
+                        <div class="drink-circle">
+                            <img src="https://i.pinimg.com/1200x/85/e9/ee/85e9ee626a48b4e938971ad2765177ef.jpg"
+                                alt="Virgin Mojito" class="drink-image">
+                        </div>
+                        <div class="drink-info-external">
+                            <div class="drink-name">Virgin Mojito</div>
+                            <div class="drink-description">Refreshing blend of lime, mint, and soda water</div>
+                            <div class="drink-price">₹130</div>
+                        </div>
+                    </div>
+
+                    <div class="drink-item">
+                        <div class="drink-circle">
+                            <img src="https://i.pinimg.com/1200x/6c/2d/fd/6c2dfd2dfdaaa8897780e7651c8585ed.jpg"
+                                alt="Lemonade" class="drink-image">
+                        </div>
+                        <div class="drink-info-external">
+                            <div class="drink-name">Fresh Lemonade</div>
+                            <div class="drink-description">Classic lemonade with fresh lemon juice and a touch of
+                                sweetness</div>
+                            <div class="drink-price">₹80</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer style="background: rgba(4,6,10,0.8); padding: 40px 0; text-align: center; color: var(--muted);">
+        <div class="container">
+            <p>&copy; 2024 Amritsar Haveli - All rights reserved</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Reveal animation on scroll with staggered timing
+        const drinkItems = document.querySelectorAll('.drink-item');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        drinkItems.forEach(item => {
+            observer.observe(item);
+        });
+
+        // Enhanced hover effects
+        drinkItems.forEach(item => {
+            const drinkCircle = item.querySelector('.drink-circle');
+
+            drinkCircle.addEventListener('mouseenter', () => {
+                // Add subtle glow effect
+                drinkCircle.style.boxShadow = '0 30px 60px rgba(102, 252, 241, 0.4)';
+            });
+
+            drinkCircle.addEventListener('mouseleave', () => {
+                // Remove glow effect
+                drinkCircle.style.boxShadow = '0 20px 40px rgba(0,0,0,0.4)';
+            });
+        });
+
+        // Bubble animation restart on scroll
+        let bubbleAnimationFrame;
+        function animateBubbles() {
+            const bubbles = document.querySelectorAll('.bubble');
+            bubbles.forEach((bubble, index) => {
+                bubble.style.animationDelay = `${index * 2}s`;
+            });
+        }
+
+        // Initialize bubble animation
+        animateBubbles();
+    </script>
+</body>
+
+</html>

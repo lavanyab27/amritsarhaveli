@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Amritsar Haveli - Main Courses</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amita:wght@400;700&family=Meddon&family=Passions+Conflict&family=Playwrite+AU+QLD:wght@100..400&family=Satisfy&display=swap" rel="stylesheet">
+  
+  <style>
+   @font-face {
+  font-family: 'SamanCustomFont';
+  src: url('./SAMAN___.TTF') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+    :root{
+      --bg-black:#04060a;
+      --nav-blue:#061226;
+      --accent:#66fcf1;
+      --card:#071427;
+      --muted:#9aa7b3;
+      --gold:#ffd166;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      margin:0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg-black);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, rgba(4,6,10,0.95), rgba(6,18,38,0.85));
+      padding: 60px 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .header h1 {
+      font-family: "SamanCustomFont", "Meddon", cursive;
+      font-size: 3.5rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .hindi-text {
+      font-family: "Amita", serif;
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: var(--gold);
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--accent);
+      color: var(--bg-black);
+      text-decoration: none;
+    }
+
+    /* Menu Container */
+    .menu-container {
+      padding: 80px 0;
+      position: relative;
+    }
+
+    /* Curved Flow Layout */
+    .menu-item {
+      display: flex;
+      align-items: center;
+      margin: 100px 0;
+      position: relative;
+      opacity: 0;
+      transform: translateX(-50px) scale(0.9);
+      transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .menu-item.visible {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+
+    .menu-item:nth-child(even) {
+      flex-direction: row-reverse;
+      transform: translateX(50px) scale(0.9);
+    }
+
+    .menu-item:nth-child(even).visible {
+      transform: translateX(0) scale(1);
+    }
+
+    /* Large circular dish images */
+    .dish-image-container {
+      flex: 0 0 450px;
+      height: 450px;
+      position: relative;
+      margin: 0 50px;
+    }
+
+    .dish-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+      transition: all 0.6s ease;
+      border: 3px solid rgba(102, 252, 241, 0.2);
+    }
+
+    .dish-image:hover {
+      transform: scale(1.08) rotate(-5deg);
+      box-shadow: 0 40px 80px rgba(102, 252, 241, 0.3);
+      border-color: var(--accent);
+    }
+
+    /* Dish Information */
+    .dish-info {
+      flex: 1;
+      padding: 0 50px;
+    }
+
+    .dish-name {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 20px;
+      font-family: "SamanCustomFont", "Satisfy", cursive;
+      line-height: 1.2;
+    }
+
+    .dish-description {
+      font-size: 1.2rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .dish-price {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .dish-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .detail-item {
+      background: rgba(102, 252, 241, 0.1);
+      color: var(--accent);
+      padding: 8px 18px;
+      border-radius: 25px;
+      font-size: 0.95rem;
+      border: 1px solid rgba(102, 252, 241, 0.2);
+    }
+
+    /* Curved connecting paths */
+    .menu-item::after {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      top: 50%;
+      right: -100px;
+      border-radius: 20px;
+      opacity: 0.3;
+    }
+
+    .menu-item:nth-child(even)::after {
+      left: -100px;
+      right: auto;
+      background: linear-gradient(-90deg, var(--gold), transparent);
+    }
+
+    .menu-item:last-child::after {
+      display: none;
+    }
+
+    /* Floating decorations */
+    .floating-decoration {
+      position: absolute;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .spice-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    .herb-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+      animation: pulse 6s ease-in-out infinite reverse;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.08; }
+      50% { transform: scale(1.2) rotate(180deg); opacity: 0.15; }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .menu-item,
+      .menu-item:nth-child(even) {
+        flex-direction: column;
+        text-align: center;
+        margin: 80px 0;
+        transform: translateY(30px) scale(0.95);
+      }
+
+      .menu-item.visible,
+      .menu-item:nth-child(even).visible {
+        transform: translateY(0) scale(1);
+      }
+
+      .dish-image-container {
+        flex: none;
+        width: 320px;
+        height: 320px;
+        margin: 0 0 40px 0;
+      }
+
+      .dish-info {
+        padding: 0 20px;
+      }
+
+      .dish-name {
+        font-size: 2.2rem;
+      }
+
+      .dish-price {
+        font-size: 1.8rem;
+      }
+
+      .header h1 {
+        font-size: 2.5rem;
+      }
+
+      .menu-item::after,
+      .menu-item:nth-child(even)::after {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="index.html" >← Back to Home</a>
+
+  <header class="header">
+    <div class="container">
+      <h1>Main Courses</h1>
+      <p class="hindi-text">मुख्य व्यंजन</p>
+      <p class="lead">Savor our signature dishes crafted with authentic flavors</p>
+    </div>
+  </header>
+
+  <section class="menu-container">
+    <div class="container">
+      
+      <!-- Floating Decorations -->
+      <div class="floating-decoration spice-circle" style="top: 5%; right: 8%;"></div>
+      <div class="floating-decoration herb-circle" style="top: 25%; left: 5%;"></div>
+      <div class="floating-decoration spice-circle" style="top: 45%; right: 12%;"></div>
+      <div class="floating-decoration herb-circle" style="top: 65%; left: 8%;"></div>
+      <div class="floating-decoration spice-circle" style="top: 85%; right: 6%;"></div>
+
+      <!-- Butter Chicken -->
+      <div class="menu-item">
+        <div class="dish-image-container">
+          <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80" alt="Butter Chicken" class="dish-image">
+        </div>
+        <div class="dish-info">
+          <h3 class="dish-name">Butter Chicken</h3>
+          <p class="dish-description">Tender pieces of chicken cooked in a rich, creamy tomato-based sauce with aromatic spices. Our signature dish that melts in your mouth with every bite.</p>
+          <div class="dish-price">₹480</div>
+          <div class="dish-details">
+            <span class="detail-item">Non-Vegetarian</span>
+            <span class="detail-item">Creamy</span>
+            <span class="detail-item">Signature</span>
+            <span class="detail-item">Mild Spice</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paneer Makhani -->
+      <div class="menu-item">
+        <div class="dish-image-container">
+          <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=800&q=80" alt="Paneer Makhani" class="dish-image">
+        </div>
+        <div class="dish-info">
+          <h3 class="dish-name">Paneer Makhani</h3>
+          <p class="dish-description">Fresh cottage cheese cubes simmered in a velvety tomato and cashew sauce, finished with cream and aromatic spices. A vegetarian masterpiece.</p>
+          <div class="dish-price">₹380</div>
+          <div class="dish-details">
+            <span class="detail-item">Vegetarian</span>
+            <span class="detail-item">Rich & Creamy</span>
+            <span class="detail-item">Popular</span>
+            <span class="detail-item">Mild</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lamb Rogan Josh -->
+      <div class="menu-item">
+        <div class="dish-image-container">
+          <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=800&q=80" alt="Lamb Rogan Josh" class="dish-image">
+        </div>
+        <div class="dish-info">
+          <h3 class="dish-name">Lamb Rogan Josh</h3>
+          <p class="dish-description">Succulent lamb pieces slow-cooked in a fragrant sauce of yogurt, onions, and traditional Kashmiri spices. A royal dish with deep, complex flavors.</p>
+          <div class="dish-price">₹620</div>
+          <div class="dish-details">
+            <span class="detail-item">Non-Vegetarian</span>
+            <span class="detail-item">Lamb</span>
+            <span class="detail-item">Kashmiri</span>
+            <span class="detail-item">Medium Spice</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dal Makhani -->
+      <div class="menu-item">
+        <div class="dish-image-container">
+          <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80" alt="Dal Makhani" class="dish-image">
+        </div>
+        <div class="dish-info">
+          <h3 class="dish-name">Dal Makhani</h3>
+          <p class="dish-description">Black lentils slow-cooked overnight with butter, cream, and aromatic spices. A hearty and comforting dish that's been perfected over generations.</p>
+          <div class="dish-price">₹280</div>
+          <div class="dish-details">
+            <span class="detail-item">Vegetarian</span>
+            <span class="detail-item">Lentils</span>
+            <span class="detail-item">Comfort Food</span>
+            <span class="detail-item">Rich</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chicken Tikka Masala -->
+      <div class="menu-item">
+        <div class="dish-image-container">
+          <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80" alt="Chicken Tikka Masala" class="dish-image">
+        </div>
+        <div class="dish-info">
+          <h3 class="dish-name">Chicken Tikka Masala</h3>
+          <p class="dish-description">Tandoor-grilled chicken tikka pieces simmered in a spiced tomato and onion gravy. A perfect balance of smokiness and rich, tangy flavors.</p>
+          <div class="dish-price">₹520</div>
+          <div class="dish-details">
+            <span class="detail-item">Non-Vegetarian</span>
+            <span class="detail-item">Tandoor</span>
+            <span class="detail-item">Tomato Based</span>
+            <span class="detail-item">Medium Spice</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Palak Paneer -->
+      <div class="menu-item">
+        <div class="dish-image-container">
+          <img src="https://i.pinimg.com/736x/39/ad/9d/39ad9d2315b8b4c3c49c70d8c6859d07.jpg" alt="Palak Paneer" class="dish-image">
+        </div>
+        <div class="dish-info">
+          <h3 class="dish-name">Palak Paneer</h3>
+          <p class="dish-description">Fresh cottage cheese cubes in a vibrant spinach gravy, seasoned with garlic, ginger, and aromatic spices. A healthy and flavorful vegetarian delight.</p>
+          <div class="dish-price">₹320</div>
+          <div class="dish-details">
+            <span class="detail-item">Vegetarian</span>
+            <span class="detail-item">Spinach</span>
+            <span class="detail-item">Healthy</span>
+            <span class="detail-item">Mild Spice</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Biryani -->
+      <div class="menu-item">
+        <div class="dish-image-container">
+          <img src="https://i.pinimg.com/1200x/6a/cc/f3/6accf3cefbe7f9779d151e3696018990.jpg" alt="Chicken Biryani" class="dish-image">
+        </div>
+        <div class="dish-info">
+          <h3 class="dish-name">Chicken Biryani</h3>
+          <p class="dish-description">Fragrant basmati rice layered with marinated chicken, cooked with saffron, caramelized onions, and aromatic spices. Served with raita and shorba.</p>
+          <div class="dish-price">₹580</div>
+          <div class="dish-details">
+            <span class="detail-item">Non-Vegetarian</span>
+            <span class="detail-item">Rice Dish</span>
+            <span class="detail-item">Saffron</span>
+            <span class="detail-item">Complete Meal</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer style="background: rgba(4,6,10,0.8); padding: 40px 0; text-align: center; color: var(--muted);">
+    <div class="container">
+      <p>&copy; 2024 Amritsar Haveli - All rights reserved</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Reveal animation on scroll with staggered delays
+    const menuItems = document.querySelectorAll('.menu-item');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, index * 200);
+        }
+      });
+    }, { threshold: 0.15 });
+    
+    menuItems.forEach(item => {
+      observer.observe(item);
+    });
+
+    // Add hover effects for enhanced interactivity
+    menuItems.forEach(item => {
+      const dishImage = item.querySelector('.dish-image');
+      const dishInfo = item.querySelector('.dish-info');
+      
+      item.addEventListener('mouseenter', () => {
+        dishInfo.style.transform = 'translateX(10px)';
+        dishInfo.style.transition = 'transform 0.3s ease';
+      });
+      
+      item.addEventListener('mouseleave', () => {
+        dishInfo.style.transform = 'translateX(0)';
+      });
+    });
+  </script>
+</body>
+</html>
